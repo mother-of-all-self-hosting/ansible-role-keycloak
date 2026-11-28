@@ -42,6 +42,7 @@
               {{ keycloak_container_network }}
           register: keycloak_network_deletion_result
           changed_when: keycloak_container_network in keycloak_network_deletion_result.stdout
+          failed_when: keycloak_network_deletion_result.rc != 0 and 'not found' not in keycloak_network_deletion_result.stderr
 
     - name: Ensure Keycloak path does not exist
       ansible.builtin.file:
