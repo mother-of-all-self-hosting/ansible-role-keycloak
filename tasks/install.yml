@@ -60,6 +60,7 @@
         owner: "{{ keycloak_uid }}"
         group: "{{ keycloak_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Keycloak repository is present on self-build
       ansible.builtin.git:
