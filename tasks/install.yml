@@ -115,6 +115,9 @@
     mode: "0644"
   register: keycloak_systemd_service_result
 
+- name: Determine whether Keycloak container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Keycloak needs a restart
   ansible.builtin.set_fact:
     keycloak_restart_necessary: >-
@@ -126,4 +129,5 @@
         or keycloak_network_creation_result_ansible_module.changed | default(false)
         or keycloak_network_creation_result_command.changed | default(false)
         or keycloak_systemd_service_result.changed | default(false)
+        or keycloak_container_stale | bool
       }}
