@@ -120,8 +120,8 @@
     keycloak_restart_necessary: >-
       {{
         keycloak_support_files_result.changed | default(false)
-        or keycloak_systemd_service_result.changed | default(false)
         or keycloak_container_image_pull_result_ansible_module.changed | default(false)
         or keycloak_container_image_pull_result_command.changed | default(false)
         or keycloak_container_image_build_result.changed | default(false)
+        or keycloak_systemd_service_result.changed | default(false)
       }}
