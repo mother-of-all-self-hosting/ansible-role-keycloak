@@ -243,7 +243,7 @@ keycloak_environment_variable_kc_db_url_database: "{{ keycloak_database_name }}"
 # Controls the `KC_HOSTNAME_STRICT` environment variable
 keycloak_environment_variable_kc_hostname_strict: false
 
-# Controls the `KC_HOSTNAME_URL` environment variable
+# Controls the full public URL passed to `KC_HOSTNAME`
 keycloak_environment_variable_kc_hostname_url: "{{ keycloak_scheme }}://{{ keycloak_hostname }}{{ keycloak_path_prefix }}"
 
 # Controls the `KC_HTTP_ENABLED` environment variable.

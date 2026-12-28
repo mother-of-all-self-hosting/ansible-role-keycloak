@@ -287,7 +287,9 @@
           ansible.builtin.assert:
             that:
               - keycloak_oidc_discovery.status == 200
-              - keycloak_oidc_discovery.json.issuer | urlsplit('path') == keycloak_path_prefix ~ '/realms/' ~ keycloak_verify_realm
+              - >-
+                keycloak_oidc_discovery.json.issuer
+                == keycloak_scheme ~ '://' ~ keycloak_hostname ~ keycloak_path_prefix ~ '/realms/' ~ keycloak_verify_realm
               - >-
                 keycloak_oidc_discovery.json.token_endpoint | urlsplit('path')
                 == keycloak_path_prefix ~ '/realms/' ~ keycloak_verify_realm ~ '/protocol/openid-connect/token'
@@ -297,8 +299,8 @@
               - "'authorization_code' in keycloak_oidc_discovery.json.grant_types_supported"
               - "'RS256' in keycloak_oidc_discovery.json.id_token_signing_alg_values_supported"
             fail_msg: >-
-              The {{ keycloak_verify_realm }} realm did not advertise an OIDC configuration underneath
-              {{ keycloak_path_prefix }} (status={{ keycloak_oidc_discovery.status }},
+              The {{ keycloak_verify_realm }} realm did not advertise the expected OIDC configuration at
+              {{ keycloak_scheme }}://{{ keycloak_hostname }}{{ keycloak_path_prefix }} (status={{ keycloak_oidc_discovery.status }},
               issuer={{ keycloak_oidc_discovery.json.issuer | default('') }})
             success_msg: >-
               The {{ keycloak_verify_realm }} realm advertises its OIDC endpoints underneath
