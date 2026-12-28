@@ -56,13 +56,23 @@ keycloak_enabled: true
 
 ### Set the hostname
 
-To enable Keycloak you need to set the hostname as well. To do so, add the following configuration to your `vars.yml` file. Make sure to replace `example.com` with your own value.
+For a public deployment, set `keycloak_hostname` in your `vars.yml` file. Replace `example.com` with your hostname.
 
 ```yaml
 keycloak_hostname: "example.com"
 ```
 
 After adjusting the hostname, make sure to adjust your DNS records to point the domain to your server.
+
+The role uses `keycloak_scheme`, `keycloak_hostname` and `keycloak_path_prefix` to set the public URL that Keycloak advertises, including the OIDC issuer.
+For plain HTTP deployments, set `keycloak_scheme: http`.
+If the public URL differs from the resulting default, for example because it uses a non-default port, set `keycloak_environment_variable_kc_hostname_url` to the full URL.
+If you leave `keycloak_hostname` empty and supply no override, Keycloak derives its URLs from the request when `keycloak_environment_variable_kc_hostname_strict` is `false`.
+If Traefik labels are enabled in that setup, set `keycloak_container_labels_traefik_hostname` for the router.
+To keep that behavior with `keycloak_hostname` set, use `keycloak_environment_variable_kc_hostname_url: ""`.
+
+If clients currently use internal addresses or alternate hostnames, check their configured URLs before upgrading.
+See [Keycloak's hostname configuration guide](https://www.keycloak.org/server/hostname) for separate admin and backchannel URLs.
 
 ### Specify database
 

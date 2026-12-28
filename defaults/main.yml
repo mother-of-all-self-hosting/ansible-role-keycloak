@@ -243,8 +243,8 @@ keycloak_environment_variable_kc_db_url_database: "{{ keycloak_database_name }}"
 # Controls the `KC_HOSTNAME_STRICT` environment variable
 keycloak_environment_variable_kc_hostname_strict: false
 
-# Controls the full public URL passed to `KC_HOSTNAME`
-keycloak_environment_variable_kc_hostname_url: "{{ keycloak_scheme }}://{{ keycloak_hostname }}{{ keycloak_path_prefix }}"
+# Controls the `KC_HOSTNAME` environment variable. Set it to an empty string to leave the URL request-derived.
+keycloak_environment_variable_kc_hostname_url: "{{ (keycloak_scheme ~ '://' ~ keycloak_hostname ~ keycloak_path_prefix) if keycloak_hostname != '' else '' }}"
 
 # Controls the `KC_HTTP_ENABLED` environment variable.
 # In production mode, when this is disabled and KC_PROXY=none, only an HTTPS server is started (which requires keys, etc).
