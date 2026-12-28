@@ -66,10 +66,13 @@ After adjusting the hostname, make sure to adjust your DNS records to point the 
 
 The role uses `keycloak_scheme`, `keycloak_hostname` and `keycloak_path_prefix` to set the public URL that Keycloak advertises, including the OIDC issuer.
 For plain HTTP deployments, set `keycloak_scheme: http`.
-If the public URL differs from the resulting default, for example because it uses a non-default port, set `keycloak_environment_variable_kc_hostname_url` to the full URL.
+If the public URL differs from the resulting default, for example because it uses a non-default port, set `keycloak_environment_variable_kc_hostname` to the full URL.
 If you leave `keycloak_hostname` empty and supply no override, Keycloak derives its URLs from the request when `keycloak_environment_variable_kc_hostname_strict` is `false`.
 If Traefik labels are enabled in that setup, set `keycloak_container_labels_traefik_hostname` for the router.
-To keep that behavior with `keycloak_hostname` set, use `keycloak_environment_variable_kc_hostname_url: ""`.
+To keep that behavior with `keycloak_hostname` set, use `keycloak_environment_variable_kc_hostname: ""`.
+
+When upgrading, rename any `keycloak_environment_variable_kc_hostname_url` override to `keycloak_environment_variable_kc_hostname`.
+If you set `KC_HOSTNAME_URL` in `keycloak_environment_variables_additional_variables`, remove it there and put the full public URL in `keycloak_environment_variable_kc_hostname`.
 
 If clients currently use internal addresses or alternate hostnames, check their configured URLs before upgrading.
 See [Keycloak's hostname configuration guide](https://www.keycloak.org/server/hostname) for separate admin and backchannel URLs.
