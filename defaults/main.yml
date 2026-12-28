@@ -247,12 +247,10 @@ keycloak_environment_variable_kc_hostname_strict: false
 keycloak_environment_variable_kc_hostname: "{{ (keycloak_scheme ~ '://' ~ keycloak_hostname ~ keycloak_path_prefix) if keycloak_hostname != '' else '' }}"
 
 # Controls the `KC_HTTP_ENABLED` environment variable.
-# In production mode, when this is disabled and KC_PROXY=none, only an HTTPS server is started (which requires keys, etc).
-# To use this behind a reverse-proxy:
-# - either start a dev server, not a production server (see `keycloak_process_extra_arguments_auto`)
-# - or, keep running a production server and enable this
-# - or, keep running a production server and set KC_PROXY to true (see `keycloak_environment_variable_kc_proxy`)
-# See: https://www.keycloak.org/docs/24.0.0/upgrading/#deprecated-proxy-option
+# In production, enable HTTP for edge TLS termination when the reverse proxy
+# terminates TLS and forwards requests to Keycloak over HTTP.
+# With HTTP disabled, production mode requires HTTPS and TLS credentials.
+# See: https://www.keycloak.org/docs/latest/upgrading/index.html#proxy-option-removed
 keycloak_environment_variable_kc_http_enabled: "{{ true if keycloak_container_labels_traefik_enabled else false }}"
 
 # Controls the `KC_HTTP_RELATIVE_PATH` environment variable.
@@ -265,7 +263,9 @@ keycloak_environment_variable_kc_health_enabled: false
 keycloak_environment_variable_kc_metrics_enabled: false
 
 # Controls the `KC_PROXY_HEADERS` environment variable.
-# See: https://www.keycloak.org/docs/24.0.0/upgrading/#deprecated-proxy-option
+# Set this to `forwarded` or `xforwarded` to match the headers set by your trusted
+# reverse proxy. Ensure the proxy overwrites any such headers sent by clients.
+# See: https://www.keycloak.org/docs/latest/upgrading/index.html#proxy-option-removed
 keycloak_environment_variable_kc_proxy_headers: "{{ 'xforwarded' if keycloak_container_labels_traefik_enabled else '' }}"
 
 # Defines the root logger's level. By default, all other (category-specific) loggers inherit this level.
